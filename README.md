@@ -1,13 +1,39 @@
-# SaralSahay — Simplified Government Scheme Finder
+<h1 align="center">SaralSahay</h1>
+<p align="center"><strong>Government benefits, made simple for everyone.</strong></p>
+<p align="center">
+  A multilingual, voice-first web app that helps citizens — especially senior citizens,
+  persons with disabilities, low-literacy and rural users — discover Indian government
+  welfare schemes in simple language.
+</p>
+<p align="center">
+  <a href="https://github.com/JosephJonathanFernandes/saralsahay/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/JosephJonathanFernandes/saralsahay/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a>
+  <img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-blue">
+  <img alt="Flask" src="https://img.shields.io/badge/Flask-3.x-lightgrey">
+  <img alt="Tests" src="https://img.shields.io/badge/Tests-62%20passing-brightgreen">
+</p>
 
-Helps senior citizens, low-literacy users, persons with disabilities, rural
-communities, women, students and farmers discover Indian government welfare
-schemes in simple language — with **Listen (text-to-speech)**, **Speak
-(voice input)**, multilingual scheme content, and offline browsing.
+> **Disclaimer:** SaralSahay is a student/community project and is **not** a government
+> website. It never guarantees eligibility or benefits — the government department decides
+> after document verification. Always confirm details on the official link shown with
+> each scheme.
 
-> SaralSahay is not a government website. Eligibility is decided only by the
-> government department after document verification. Always confirm details
-> on the official link shown with each scheme.
+**Contents:** [Features](#features-milestone-2) · [Quick start](#run-it-windows) ·
+[Architecture](#architecture) · [Database schema](#database-schema-sqlite-instanceschemesdb) ·
+[Eligibility logic](#eligibility-matching-logic-eligibilitypy) ·
+[Translation workflow](#translation-workflow) · [Verification](#scheme-verification-workflow) ·
+[Security](#security-considerations) · [Testing](#test-it) · [Limitations](#known-limitations) ·
+[Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md)
+
+### Project status
+| Area | Status |
+|---|---|
+| Core application, database, eligibility engine | ✅ Complete |
+| Accessibility, voice-first UI, offline support | ✅ Implemented |
+| Disability scheme coverage (ADIP, UDID, Maharashtra pensions) | ✅ Expanded |
+| Automated tests | ✅ 62/62 passing (CI) |
+| Translation review by fluent speakers | ⏳ Pending |
+| Real-user usability study | ⏳ Protocol prepared, sessions pending — see [study kit](docs/USABILITY_STUDY_KIT.md) |
 
 ## Stack (Windows-friendly, no Node/Mongo)
 Python Flask · SQLite (built-in `sqlite3`) · Jinja2 · Bootstrap 5 · vanilla JS · Web Speech API · Service Worker
@@ -167,3 +193,7 @@ Manual checks (browser-only): Big Text & High Contrast persist after refresh;
 Listen reads a single section; Speak fills search/age/state in Chrome/Edge;
 language switch reloads scheme content; go offline — banner appears and
 previously visited scheme pages still open labelled with their saved time.
+
+## License
+MIT — see [LICENSE](LICENSE). Scheme data belongs to the respective government
+departments; always rely on the official source linked for each scheme.
