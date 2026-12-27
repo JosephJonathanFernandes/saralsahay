@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero p-4 p-md-5 mb-4 text-center">
+  <h1 class="display-5 fw-bold"><i class="bi bi-hand-heart"></i> SaralSahay</h1>
+  <p class="fs-3" data-i18n="welcome">Government Benefits, Made Simple for Everyone</p>
+  <p class="fs-5 mb-0">Find pension, health, housing, education and money-help schemes in simple language — and listen to them read aloud.</p>
+</section>
+
+<section id="first-guide" class="card p-4 mb-4 border-primary" aria-labelledby="guide-h">
+  <div class="d-flex justify-content-between align-items-start gap-2">
+    <h2 class="h4" id="guide-h"><i class="bi bi-signpost-split"></i> New here? Start in 3 steps</h2>
+    <button class="btn btn-outline-secondary" id="guide-dismiss" aria-label="Hide this guide"><i class="bi bi-x-lg"></i> Hide</button>
+  </div>
+  <div id="guide-text"><ol class="fs-5 mb-2">
+    <li><strong>Press Listen</strong> (yellow button at the top) to hear this page — or pick your language above.</li>
+    <li><strong>Press “Check My Eligibility”</strong> and answer a few questions. You can also press <strong>Speak</strong> and say your age or state. Leave blank anything you don't know.</li>
+    <li><strong>Read or listen to your results.</strong> Open a scheme to see simple steps, documents, and the official government link. We never ask for Aadhaar or bank numbers.</li>
+  </ol></div>
+  <button class="btn btn-warning btn-lg" data-read-aloud="guide-text" aria-label="Listen to the guide"><i class="bi bi-volume-up"></i> Listen to this guide</button>
+</section>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><a class="btn btn-primary big-btn" href="{{ url_for('schemes') }}"><i class="bi bi-search"></i> <span data-i18n="find">Find Government Schemes</span></a></div>
+  <div class="col-md-4"><a class="btn btn-success big-btn" href="{{ url_for('profile') }}"><i class="bi bi-person-check"></i> <span data-i18n="check">Check My Eligibility</span></a></div>
+  <div class="col-md-4"><a class="btn btn-outline-primary big-btn" href="{{ url_for('schemes') }}"><i class="bi bi-list-ul"></i> <span data-i18n="browse">Browse All Schemes</span></a></div>
+</div>
+
+<div class="row g-3 mb-4" aria-label="Quick help">
+  <div class="col-md-4"><div class="card h-100"><div class="card-body">
+    <h2 class="h4"><i class="bi bi-volume-up"></i> Listen, don't just read</h2>
+    <p>Press the yellow <strong>Listen</strong> button at the top, or the Listen button on any scheme page. Your phone/browser will read it aloud — in English, Hindi or Marathi.</p>
+  </div></div></div>
+  <div class="col-md-4"><div class="card h-100"><div class="card-body">
+    <h2 class="h4"><i class="bi bi-mic"></i> Speak your search</h2>
+    <p>On the Find Schemes page, press <strong>Speak</strong> and say what you need, for example “pension for old people”. Works in Chrome/Edge where supported.</p>
+  </div></div></div>
+  <div class="col-md-4"><div class="card h-100"><div class="card-body">
+    <h2 class="h4"><i class="bi bi-shield-check"></i> Safe &amp; simple</h2>
+    <p>We never ask for Aadhaar number, bank account number or passwords. The eligibility check is only a guide — the government department makes the final decision.</p>
+  </div></div></div>
+</div>
+
+<div id="categories-text">
+<h2 class="h3 mb-3">Browse by need ({{ total }} schemes listed)
+  <button class="btn btn-warning ms-2" data-read-aloud="categories-text" aria-label="Listen to the list of categories"><i class="bi bi-volume-up"></i> Listen to categories</button></h2>
+<p class="fs-5">Categories: Senior Citizens, Persons with Disabilities, Education, Healthcare, Women, Farmers, Employment, Housing, and Financial Assistance. Tap a card to see schemes in that category, or press Listen to hear this list read aloud.</p>
+</div>
+<div class="row g-3">
+  {% set icons={'Senior Citizens':'bi-people','Persons with Disabilities':'bi-universal-access','Education':'bi-book','Healthcare':'bi-heart-pulse','Women':'bi-person-heart','Farmers':'bi-flower1','Employment':'bi-briefcase','Housing':'bi-house','Financial Assistance':'bi-piggy-bank'} %}
+  {% for c in categories %}
+  <div class="col-6 col-md-4 col-lg-3">
+    <a class="text-decoration-none" href="{{ url_for('schemes', category=c) }}">
+      <div class="card scheme-card text-center p-3">
+        <i class="bi {{ icons.get(c,'bi-grid') }} fs-1 text-primary" aria-hidden="true"></i>
+        <span class="fw-bold text-dark">{{ c }}</span>
+      </div></a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

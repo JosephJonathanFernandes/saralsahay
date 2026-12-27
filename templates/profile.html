@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<h1><i class="bi bi-person-check"></i> Check My Eligibility</h1>
+<p class="fs-5">Answer a few questions. We will show schemes you <em>may</em> match. This is <strong>not</strong> a final government decision.
+We do <strong>not</strong> ask for Aadhaar number, bank account number, or any password.</p>
+<div class="alert alert-info fs-6" role="note">
+  <strong>Voice help:</strong> press a <strong>Speak</strong> button next to a question and say your answer
+  (for example “sixty-five” or “Goa”). Check the filled box, then press the green button.
+  If voice does not work in your browser, please type — typing gives the same result.
+  <span class="voice-unsupported d-none">Your browser does not support voice here, so please type your answers.</span>
+</div>
+<form method="post" class="card p-4">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="row g-3">
+    <div class="col-md-4"><label class="form-label" for="age">Your age (years)</label>
+      <div class="input-group"><input id="age" name="age" type="number" min="0" max="120" class="form-control form-control-lg" placeholder="e.g. 65" aria-describedby="age-hint">
+      <button type="button" class="btn btn-warning" data-voice-input="age" aria-label="Speak your age"><i class="bi bi-mic"></i> Speak</button></div>
+      <div class="form-text" id="age-hint">Age must be between 0 and 120. You may also speak it.</div></div>
+    <div class="col-md-4"><label class="form-label" for="state">Your state</label>
+      <div class="input-group"><select id="state" name="state" class="form-select form-select-lg"><option value="">Select state</option>
+      {% for s in states %}<option>{{s}}</option>{% endfor %}</select>
+      <button type="button" class="btn btn-warning" data-voice-input="state" aria-label="Speak your state"><i class="bi bi-mic"></i> Speak</button></div></div>
+    <div class="col-md-4"><label class="form-label" for="gender">Gender (only if a scheme asks)</label>
+      <select id="gender" name="gender" class="form-select form-select-lg">
+        <option value="">Prefer not to say</option><option value="female">Female</option><option value="male">Male</option><option value="other">Other</option></select></div>
+
+    <div class="col-md-4"><label class="form-label" for="income_range">Family income per year (approx.)</label>
+      <select id="income_range" name="income_range" class="form-select form-select-lg">
+        <option value="">Not sure</option>
+        <option value="below1">Below Rs 1 lakh</option><option value="1to2.5">Rs 1 - 2.5 lakh</option>
+        <option value="2.5to6">Rs 2.5 - 6 lakh</option><option value="6to12">Rs 6 - 12 lakh</option>
+        <option value="above12">Above Rs 12 lakh</option></select></div>
+    <div class="col-md-4"><label class="form-label" for="occupation">Main work / occupation</label>
+      <select id="occupation" name="occupation" class="form-select form-select-lg">
+        <option value="">Select</option><option value="farmer">Farmer</option><option value="student">Student</option>
+        <option value="self-employed">Self-employed / shop / business</option><option value="salaried">Salaried job</option>
+        <option value="daily-wage">Daily wage worker</option><option value="homemaker">Homemaker</option>
+        <option value="retired">Retired / pensioner</option><option value="unemployed">Looking for work</option><option value="other">Other</option></select></div>
+    <div class="col-md-4"><label class="form-label">Do you have a disability certificate?</label>
+      <select name="disability" class="form-select form-select-lg">
+        <option value="">Not sure / prefer not to say</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+  </div>
+  <button class="btn btn-success btn-lg mt-4 w-100"><i class="bi bi-search"></i> Show My Matching Schemes</button>
+</form>
+<p class="text-muted mt-2">You can leave any question blank — we will still show schemes and mark what needs checking.</p>
+{% endblock %}

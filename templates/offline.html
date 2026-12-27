@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<h1><i class="bi bi-cloud-slash"></i> You are offline</h1>
+<p class="fs-5">This page could not be loaded and was not saved before. Pages you visited earlier
+(schemes list and scheme details) should still open from the saved copy — they may be outdated,
+so please confirm dates and amounts on the official government website when you are back online.</p>
+<a class="btn btn-primary btn-lg" href="{{ url_for('schemes', lang=lang) }}">Try saved schemes list</a>
+<a class="btn btn-outline-primary btn-lg" href="{{ url_for('index', lang=lang) }}">Go to Home</a>
+{% endblock %}

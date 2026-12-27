@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<h1><i class="bi bi-person-check"></i> Your Results</h1>
+<div class="alert alert-warning fs-5" role="note">
+  <strong>Important:</strong> These are <em>possible matches only</em>, based on what you entered.
+  SaralSahay cannot confirm eligibility and does not guarantee any benefit. The government department decides after document checking.
+</div>
+<button class="btn btn-warning btn-lg mb-3" data-read-aloud="results-content"><i class="bi bi-volume-up"></i> Listen to my results</button>
+<div id="results-content">
+{% set likely = results|selectattr('status','equalto','likely')|list %}
+{% set manual_r = results|selectattr('status','equalto','manual')|list %}
+<p class="fs-5" role="status">Summary: {{ likely|length }} scheme(s) possibly match your details, and {{ manual_r|length }} scheme(s) need checking. Below, “still unknown” means you left that question blank or the department must verify it — it does not count against you.</p>
+{% set labels={'likely':('✅ Possibly matches — apply / enquire','success'),'manual':('❔ Needs checking','warning'),'unlikely':('Less likely with these details','secondary')} %}
+{% for r in results %}
+  {% if r.status!='unlikely' %}
+  <article class="card mb-3 border-{{labels[r.status][1]}}" aria-label="{{ r.scheme.name }} result">
+    <div class="card-body">
+      <h2 class="h4"><a href="{{ url_for('scheme_details', sid=r.scheme.id, lang=lang) }}">{{ r.scheme.name }}</a>
+        <span class="badge bg-{{labels[r.status][1]}}">{{ labels[r.status][0] }}</span></h2>
+      <p>{{ r.scheme.simple_description }}</p>
+      {% if r.matched %}<p class="mb-1"><strong>✅ Conditions satisfied:</strong></p><ul>
+        {% for m in r.matched %}<li>{{m}}</li>{% endfor %}</ul>{% endif %}
+      {% if r.manual %}<p class="mb-1"><strong>❔ Still unknown / department will check:</strong></p><ul>
+        {% for m in r.manual %}<li>{{m}}</li>{% endfor %}</ul>{% endif %}
+      {% if r.verify_before %}<p class="mb-1"><strong>Before you apply, verify:</strong></p><ol class="mb-2">
+        {% for v in r.verify_before %}<li>{{v}}</li>{% endfor %}</ol>{% endif %}
+      <p class="mb-0">
+        <a class="btn btn-success" href="{{ url_for('scheme_details', sid=r.scheme.id, lang=lang) }}">How to apply step by step</a>
+        {% if r.scheme.apply_url %}<a class="btn btn-outline-success" href="{{ r.scheme.apply_url }}" target="_blank" rel="noopener">Official website</a>{% endif %}
+      </p>
+    </div>
+  </article>
+  {% endif %}
+{% endfor %}
+<h2 class="h4 mt-4">Schemes that did not match these details</h2>
+<p class="text-muted">If your situation changes (or a detail above was a guess), re-check. Reasons:</p>
+{% for r in results %}
+  {% if r.status=='unlikely' %}
+  <div class="card mb-2 opacity-75"><div class="card-body">
+    <strong><a href="{{ url_for('scheme_details', sid=r.scheme.id, lang=lang) }}">{{ r.scheme.name }}</a></strong>
+    <ul class="mb-0">{% for f in r.failed %}<li>{{f}}</li>{% endfor %}</ul>
+  </div></div>
+  {% endif %}
+{% endfor %}
+</div>
+<a class="btn btn-primary btn-lg" href="{{ url_for('profile', lang=lang) }}">Try again</a>
+<a class="btn btn-outline-primary btn-lg" href="{{ url_for('schemes', lang=lang) }}">Browse all schemes</a>
+{% endblock %}

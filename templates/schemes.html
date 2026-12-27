@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="mb-3"><i class="bi bi-search"></i> Find Government Schemes</h1>
+<p class="fs-6 text-muted">Voice tip: press <strong>Speak</strong>, wait for “Listening…”, then say the scheme name or need (for example “pension”). If voice does not work in your browser, type instead — both give the same results.</p>
+<p class="voice-unsupported d-none alert alert-info" role="note">Your browser does not support voice search. Please type your search.</p>
+<form method="get" class="card p-3 mb-4" role="search">
+<input type="hidden" name="lang" value="{{ lang }}">
+  <div class="row g-2">
+    <div class="col-md-5">
+      <label for="q">Search by name or keyword</label>
+      <div class="input-group">
+        <input id="q" name="q" class="form-control form-control-lg" value="{{ args.get('q','') }}" placeholder="e.g. pension, house, scholarship">
+        <button type="button" class="btn btn-warning" data-voice-input="q" data-voice-submit="1" aria-label="Speak your search"><i class="bi bi-mic"></i> Speak</button>
+      </div>
+    </div>
+    <div class="col-md-3"><label for="category">Category</label>
+      <select id="category" name="category" class="form-select form-select-lg">
+        <option value="">All Categories</option>
+        {% for c in categories %}<option {% if args.get('category')==c %}selected{% endif %}>{{c}}</option>{% endfor %}
+      </select></div>
+    <div class="col-md-2"><label for="state">State</label>
+      <select id="state" name="state" class="form-select form-select-lg">
+        <option value="">All India + My State</option>
+        {% for s in states %}<option {% if args.get('state')==s %}selected{% endif %}>{{s}}</option>{% endfor %}
+      </select></div>
+    <div class="col-md-2 d-flex align-items-end"><button class="btn btn-primary btn-lg w-100"><i class="bi bi-search"></i> Search</button></div>
+  </div>
+</form>
+
+<p class="fs-5">{{ schemes|length }} scheme(s) found</p>
+{% if not schemes %}<div class="alert alert-warning fs-5">No scheme found. Try a different word, or press <strong>Speak</strong> and say the scheme name.</div>{% endif %}
+
+<div class="row g-3">
+{% for s in schemes %}
+  <div class="col-md-6 col-lg-4"><div class="card scheme-card">
+    <div class="card-body d-flex flex-column">
+      <h2 class="h5"><a href="{{ url_for('scheme_details', sid=s.id, lang=lang) }}">{{ s.name }}</a></h2>
+      <p class="mb-1"><span class="badge bg-primary">{{ s.category }}</span>
+        <span class="badge bg-secondary">{{ s.level }} · {{ s.state }}</span>
+        {% set st=s.verification_status or ('verified' if s.verified else 'sample') %}
+        {% if st=='verified' %}<span class="badge badge-verified">Verified · checked {{ s.last_verified }}</span>
+        {% elif st=='pending' %}<span class="badge bg-warning text-dark">Pending verification</span>
+        {% else %}<span class="badge bg-warning text-dark">Sample / unverified</span>{% endif %}</p>
+      <p class="simple-box flex-grow-1">{{ s.simple_description }}{% if s._unreviewed %} <em>(draft translation)</em>{% endif %}</p>
+      <p class="text-muted mb-2"><i class="bi bi-people"></i> For: {{ s.target }}</p>
+      <a class="btn btn-primary btn-lg mt-auto" href="{{ url_for('scheme_details', sid=s.id, lang=lang) }}" aria-label="See details for {{ s.name }}">See details <i class="bi bi-arrow-right"></i></a>
+    </div>
+  </div></div>
+{% endfor %}
+</div>
+{% endblock %}

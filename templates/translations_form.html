@@ -1,0 +1,51 @@
+{% extends "base.html" %}{% block content %}
+<h1>Translations — {{ s.name }}</h1>
+<p class="fs-6">English original is shown beside each translation so a reviewer can compare.
+Leave a box empty to remove that draft (English fallback is shown to users). Tick
+<strong>Reviewed</strong> only after a human has checked the translation against the English —
+reviewed is never set automatically.</p>
+
+<div class="card p-3 mb-3" role="status" aria-label="Translation coverage summary">
+  <h2 class="h5">Coverage for this scheme</h2>
+  <ul class="mb-0">
+  {% for l in langs %}{% set c=coverage[l] %}
+    <li><strong>{{ l }}</strong>: {{ c.translated }}/{{ c.total }} fields translated;
+        {{ c.reviewed }} reviewed{% if c.draft %}; draft: {{ c.draft|join(', ') }}{% endif %}
+        {% if c.missing %}; <span class="text-danger">missing (English shown): {{ c.missing|join(', ') }}</span>{% endif %}</li>
+  {% endfor %}
+  </ul>
+</div>
+
+<form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% for l in langs %}
+<h2 class="h4 mt-4">Language: {{ l }}</h2>
+{% for f in fields %}
+{% set cur = existing.get((l,f)) %}
+<div class="card p-3 mb-2">
+  <div class="row">
+    <div class="col-md-6">
+      <span class="fw-bold">English (original): {{ f.replace('_',' ') }}</span>
+      <div class="border rounded p-2 bg-light mt-1" lang="en">{{ s[f] or '—' }}</div>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label fw-bold" for="{{l}}__{{f}}">{{ l }} translation: {{ f.replace('_',' ') }}
+        {% if not cur or not cur.value.strip() %}<span class="badge bg-danger">Missing — English fallback</span>
+        {% elif cur.reviewed %}<span class="badge badge-verified">Reviewed</span>
+        {% else %}<span class="badge bg-warning text-dark">Draft — not reviewed</span>{% endif %}
+      </label>
+      {% if f=='name' %}<input id="{{l}}__{{f}}" name="{{l}}__{{f}}" class="form-control" value="{{ cur.value if cur else '' }}">
+      {% else %}<textarea id="{{l}}__{{f}}" name="{{l}}__{{f}}" rows="3" class="form-control">{{ cur.value if cur else '' }}</textarea>{% endif %}
+      <div class="form-check mt-1">
+        <input class="form-check-input" type="checkbox" id="rev__{{l}}__{{f}}" name="rev__{{l}}__{{f}}"
+          {% if cur and cur.reviewed %}checked{% endif %}>
+        <label class="form-check-label" for="rev__{{l}}__{{f}}">Reviewed by a human</label>
+      </div>
+    </div>
+  </div>
+</div>
+{% endfor %}
+{% endfor %}
+<button class="btn btn-success btn-lg w-100">Save Translations</button>
+</form>
+{% endblock %}

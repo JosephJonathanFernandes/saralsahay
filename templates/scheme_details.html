@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}{{ s.name }}{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb"><ol class="breadcrumb fs-5">
+  <li class="breadcrumb-item"><a href="{{ url_for('index', lang=lang) }}">Home</a></li>
+  <li class="breadcrumb-item"><a href="{{ url_for('schemes', lang=lang) }}">Schemes</a></li>
+  <li class="breadcrumb-item active" aria-current="page">{{ s.name }}</li></ol></nav>
+
+<div id="scheme-content">
+<h1>{{ s.name }}</h1>
+
+<section class="alert alert-info fs-6" aria-label="Verification information">
+  <strong><i class="bi bi-shield-check"></i> Verification:</strong>
+  {% set st=s.verification_status or ('verified' if s.verified else 'sample') %}
+  {% if st=='verified' %}<span class="badge badge-verified fs-6">Verified source</span>
+  {% elif st=='pending' %}<span class="badge bg-warning text-dark fs-6">Pending verification</span>
+  {% else %}<span class="badge bg-warning text-dark fs-6">Sample / unverified — please verify first</span>{% endif %}
+  {% if s.last_verified %}Last checked: <strong>{{ s.last_verified }}</strong>.{% endif %}
+  {% if s.source_url %} Official source: <a href="{{ s.source_url }}" target="_blank" rel="noopener">{{ s.source_url }}</a>{% endif %}
+  {% if s._lang!='en' and (s._fallback_fields or s._unreviewed) %}
+  <div class="mt-2">
+    {% if s._fallback_fields %}Some parts are shown in English because a {{ s._lang }} translation is not available yet.{% endif %}
+    {% if s._unreviewed %} Translation shown is a <strong>draft pending human review</strong> — please confirm important details on the official site.{% endif %}
+  </div>{% endif %}
+</section>
+
+<p>
+  <span class="badge bg-primary fs-6">{{ s.category }}</span>
+  <span class="badge bg-secondary fs-6">{{ s.level }} · {{ s.state }}</span>
+</p>
+<p class="text-muted"><i class="bi bi-building"></i> Department: {{ s.department }} &nbsp;|&nbsp; <i class="bi bi-people"></i> For: {{ s.target }}</p>
+
+<div class="d-flex flex-wrap gap-2 mb-3">
+  <button class="btn btn-warning btn-lg" data-read-aloud="scheme-content" aria-label="Listen to this whole scheme"><i class="bi bi-volume-up"></i> Listen to this scheme</button>
+  <button class="btn btn-outline-primary btn-lg" data-simple-toggle="scheme-content" aria-pressed="false">Show Simple Language</button>
+  {% if s.apply_url %}<a class="btn btn-success btn-lg" href="{{ s.apply_url }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Official Website / Apply</a>{% endif %}
+</div>
+
+<section class="card p-3 mb-3" aria-labelledby="sec-what-h"><div id="sec-what">
+  <h2 class="h4" id="sec-what-h">1. What is this scheme?
+    <button class="btn btn-sm btn-warning float-end" data-read-aloud="sec-what" aria-label="Listen to what this scheme is"><i class="bi bi-volume-up"></i> Listen</button></h2>
+  <div class="official-text"><p>{{ s.description }}</p></div>
+  <div class="simple-text d-none"><div class="simple-box"><p class="mb-0">{{ s.simple_description }}</p></div></div>
+</div></section>
+
+<section class="card p-3 mb-3" aria-labelledby="sec-ben-h"><div id="sec-benefits">
+  <h2 class="h4" id="sec-ben-h">2. What benefits do you get?
+    <button class="btn btn-sm btn-warning float-end" data-read-aloud="sec-benefits" aria-label="Listen to benefits"><i class="bi bi-volume-up"></i> Listen</button></h2>
+  <p>{{ s.benefits }}</p></div></section>
+
+<section class="card p-3 mb-3" aria-labelledby="sec-elig-h"><div id="sec-eligibility">
+  <h2 class="h4" id="sec-elig-h">3. Who can apply?
+    <button class="btn btn-sm btn-warning float-end" data-read-aloud="sec-eligibility" aria-label="Listen to who can apply"><i class="bi bi-volume-up"></i> Listen</button></h2>
+  <p>{{ s.eligibility }}</p></div></section>
+
+<section class="card p-3 mb-3" aria-labelledby="sec-doc-h"><div id="sec-documents">
+  <h2 class="h4" id="sec-doc-h">4. What documents are needed?
+    <button class="btn btn-sm btn-warning float-end" data-read-aloud="sec-documents" aria-label="Listen to documents needed"><i class="bi bi-volume-up"></i> Listen</button></h2>
+  <p>{{ s.documents|replace('\n','<br>')|safe }}</p></div></section>
+
+<section class="card p-3 mb-3" aria-labelledby="sec-how-h"><div id="sec-how">
+  <h2 class="h4" id="sec-how-h">5. How to apply? (step by step)
+    <button class="btn btn-sm btn-warning float-end" data-read-aloud="sec-how" aria-label="Listen to how to apply"><i class="bi bi-volume-up"></i> Listen</button></h2>
+  <p>{{ s.how_to_apply }}</p></div></section>
+
+<div class="alert alert-info fs-5">
+  <strong>Please note:</strong> This page only explains the scheme. Final eligibility is decided by the government department after checking your documents.
+</div>
+</div>
+{% endblock %}

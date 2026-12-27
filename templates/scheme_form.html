@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% block content %}
+<h1>{{ 'Edit' if s else 'Add' }} Scheme</h1>
+<form method="post" class="card p-4">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% macro v(k) %}{% if s and s[k] is not none %}{{ s[k] }}{% endif %}{% endmacro %}
+<div class="mb-3"><label class="form-label" for="name">Scheme name *</label><input id="name" name="name" required class="form-control" value="{{ v('name') }}"></div>
+<div class="mb-3"><label class="form-label" for="department">Department</label><input id="department" name="department" class="form-control" value="{{ v('department') }}"></div>
+<div class="mb-3"><label class="form-label" for="description">Official description</label><textarea id="description" name="description" rows="3" class="form-control">{{ v('description') }}</textarea></div>
+<div class="mb-3"><label class="form-label" for="simple_description">Simple-language description *</label><textarea id="simple_description" name="simple_description" rows="3" required class="form-control">{{ v('simple_description') }}</textarea></div>
+<div class="mb-3"><label class="form-label" for="eligibility">Eligibility criteria</label><textarea id="eligibility" name="eligibility" rows="3" class="form-control">{{ v('eligibility') }}</textarea></div>
+<div class="mb-3"><label class="form-label" for="benefits">Benefits</label><textarea id="benefits" name="benefits" rows="3" class="form-control">{{ v('benefits') }}</textarea></div>
+<div class="mb-3"><label class="form-label" for="documents">Documents needed</label><textarea id="documents" name="documents" rows="3" class="form-control">{{ v('documents') }}</textarea></div>
+<div class="mb-3"><label class="form-label" for="how_to_apply">How to apply</label><textarea id="how_to_apply" name="how_to_apply" rows="3" class="form-control">{{ v('how_to_apply') }}</textarea></div>
+<div class="row g-3">
+ <div class="col-md-6"><label class="form-label" for="apply_url">Official apply URL</label><input id="apply_url" name="apply_url" class="form-control" value="{{ v('apply_url') }}"></div>
+ <div class="col-md-6"><label class="form-label" for="source_url">Source URL</label><input id="source_url" name="source_url" class="form-control" value="{{ v('source_url') }}"></div>
+ <div class="col-md-4"><label class="form-label" for="level">Level</label><select id="level" name="level" class="form-select"><option {% if v('level')=='Central' %}selected{% endif %}>Central</option><option {% if v('level')=='State' %}selected{% endif %}>State</option></select></div>
+ <div class="col-md-4"><label class="form-label" for="state">State</label><select id="state" name="state" class="form-select"><option>All India</option>{% for st in states %}<option {% if v('state')==st %}selected{% endif %}>{{st}}</option>{% endfor %}</select></div>
+ <div class="col-md-4"><label class="form-label" for="category">Category</label><select id="category" name="category" class="form-select">{% for c in categories %}<option {% if v('category')==c %}selected{% endif %}>{{c}}</option>{% endfor %}</select></div>
+ <div class="col-md-12"><label class="form-label" for="target">Target beneficiaries (shown to users)</label><input id="target" name="target" class="form-control" value="{{ v('target') }}"></div>
+ <div class="col-md-3"><label class="form-label" for="min_age">Min age</label><input id="min_age" name="min_age" type="number" class="form-control" value="{{ v('min_age') or '' }}"></div>
+ <div class="col-md-3"><label class="form-label" for="max_age">Max age</label><input id="max_age" name="max_age" type="number" class="form-control" value="{{ v('max_age') or '' }}"></div>
+ <div class="col-md-3"><label class="form-label" for="max_income">Max income (Rs/year, blank = none)</label><input id="max_income" name="max_income" type="number" class="form-control" value="{{ v('max_income') or '' }}"></div>
+ <div class="col-md-3"><label class="form-label" for="gender_req">Gender req</label><select id="gender_req" name="gender_req" class="form-select"><option value="">Any</option><option value="female" {% if v('gender_req')=='female' %}selected{% endif %}>Female only</option><option value="male" {% if v('gender_req')=='male' %}selected{% endif %}>Male only</option></select></div>
+ <div class="col-md-4"><label class="form-label" for="occupation_req">Occupation req</label><input id="occupation_req" name="occupation_req" class="form-control" value="{{ v('occupation_req') }}" placeholder="farmer / student / blank"></div>
+ <div class="col-md-4"><label class="form-label" for="last_verified">Last verified date</label><input id="last_verified" name="last_verified" type="date" class="form-control" value="{{ v('last_verified') }}"></div>
+ <div class="col-md-4 d-flex gap-3 align-items-end pb-2">
+   <div class="form-check"><input class="form-check-input" type="checkbox" id="requires_disability" name="requires_disability" {% if s and s.requires_disability %}checked{% endif %}><label class="form-check-label" for="requires_disability">Disability only</label></div>
+   <label class="form-label" for="verification_status">Verification status</label><select id="verification_status" name="verification_status" class="form-select">
+     {% for st in statuses %}<option value="{{st}}" {% if (s.verification_status if s else 'pending')==st %}selected{% endif %}>{{st}}</option>{% endfor %}</select>
+     <input type="hidden" name="verified" value="{% if s and s.verified %}1{% endif %}">
+ </div>
+</div>
+<button class="btn btn-success btn-lg mt-4 w-100">Save Scheme</button>
+</form>{% endblock %}

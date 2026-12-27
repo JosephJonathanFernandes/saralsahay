@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+<h1>Admin — Schemes ({{ schemes|length }})</h1>
+<a class="btn btn-success btn-lg" href="{{ url_for('add_scheme') }}"><i class="bi bi-plus-lg"></i> Add Scheme</a></div>
+<div class="table-responsive"><table class="table table-striped">
+<thead><tr><th>Name</th><th>Category</th><th>State</th><th>Verification status</th><th>Last verified</th><th></th></tr></thead>
+<tbody>{% for s in schemes %}<tr>
+<td><a href="{{ url_for('scheme_details', sid=s.id) }}">{{s.name}}</a></td>
+<td>{{s.category}}</td><td>{{s.state}}</td>
+<td>{{ status_label.get(s.verification_status,'Pending verification') }}{% if s.source_url %}<br><a href="{{s.source_url}}" target="_blank" rel="noopener">source</a>{% endif %}</td>
+<td>{{s.last_verified}}</td>
+<td class="text-nowrap">
+ <a class="btn btn-sm btn-primary" href="{{ url_for('edit_scheme', sid=s.id) }}">Edit</a>
+ <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('edit_translations', sid=s.id) }}">Translations</a>
+ <form method="post" action="{{ url_for('delete_scheme', sid=s.id) }}" class="d-inline" onsubmit="return confirm('Delete this scheme?')">
+   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+   <button class="btn btn-sm btn-danger">Delete</button></form>
+</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}
