@@ -10,7 +10,7 @@
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a>
   <img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-blue">
   <img alt="Flask" src="https://img.shields.io/badge/Flask-3.x-lightgrey">
-  <img alt="Tests" src="https://img.shields.io/badge/Tests-62%20passing-brightgreen">
+  <img alt="Test suite" src="https://img.shields.io/badge/Tests-Flask%20test--client-brightgreen">
 </p>
 
 > **Disclaimer:** SaralSahay is a student/community project and is **not** a government
@@ -111,6 +111,19 @@ Flask app.py ─ routes, language resolution (?lang=/ss-lang cookie, English fal
    ├─ eligibility.py ─ rule-based matcher → likely / manual / unlikely + reasons
    └─ database.py ──── SQLite: schemes, scheme_translations, admin (see schema below)
 ```
+```mermaid
+flowchart LR
+    U[Citizen<br/>senior / PwD / low-literacy / rural] -->|GET pages, JSON| F[Flask app.py]
+    U -->|POST form + CSRF token| F
+    F -->|localize: ?lang= / cookie, English fallback| T[templates/]
+    F --> E[eligibility.py<br/>likely / manual / unlikely]
+    F --> D[(SQLite<br/>schemes · translations · admin)]
+    E --> R[Results: matched / unknown / verify-before-applying]
+    R --> U
+    F -.->|official source + apply links| G[Government portals]
+    SW[Service worker<br/>offline cache] -.-> U
+```
+
 Key flows: scheme pages render English fields overlaid with `scheme_translations`
 for the active language (missing fields keep English and are flagged); eligibility
 POST runs `check_scheme` per scheme and renders matched/unknown/failed +
@@ -197,3 +210,4 @@ previously visited scheme pages still open labelled with their saved time.
 ## License
 MIT — see [LICENSE](LICENSE). Scheme data belongs to the respective government
 departments; always rely on the official source linked for each scheme.
+See [CHANGELOG.md](CHANGELOG.md) for release history and `CITATION.cff` to cite this project.

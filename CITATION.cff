@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: SaralSahay
+message: >-
+  If you use this software in academic work, please cite it as below.
+type: software
+authors:
+  - family-names: Fernandes
+    given-names: Joseph Jonathan
+    alias: JosephJonathanFernandes
+version: 0.5.0
+date-released: 2026-12-31
+url: https://github.com/JosephJonathanFernandes/saralsahay
+repository-code: https://github.com/JosephJonathanFernandes/saralsahay
+license: MIT
+keywords:
+  - flask
+  - government-schemes
+  - accessibility
+  - multilingual
+  - voice-interface
+  - offline-first
+abstract: >-
+  A multilingual, voice-first web application that helps citizens discover
+  Indian government welfare schemes through simple-language explanations,
+  rule-based eligibility matching, accessibility controls, and offline support.
