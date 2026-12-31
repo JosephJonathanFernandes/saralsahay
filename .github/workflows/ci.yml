@@ -22,7 +22,7 @@ jobs:
       SARALSAHAY_SECRET: ci-test-secret-not-for-production
       SARALSAHAY_ADMIN_PASSWORD: ci-test-admin-password
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v6
         with:
